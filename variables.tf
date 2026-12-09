@@ -7,6 +7,8 @@ Optional:
     - port
     - region
     - tags
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -15,6 +17,9 @@ EOT
     port              = optional(number)
     region            = optional(string)
     tags              = optional(map(string))
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
 }
 

@@ -6,5 +6,12 @@ data "aws_alb_listener" "alb_listener_lookup" {
   port              = each.value.port
   region            = each.value.region
   tags              = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
